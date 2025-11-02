@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SARA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="nav-brand">
+                <div class="logo-container">
+                         <img src="images/logo.jpeg">
+                
+                    <div class="logo-text">
+                        <div class="logo">SARA</div>
+                        <span class="brand-tagline">Smart Road Assistance</span>
+                    </div>
+                </div>
+            </a>
+            <div class="nav-stats">
+                <div class="stat">
+                    <span class="stat-number" id="mechanics-count">0</span>
+                    <span>Mechanics</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="users-count">0</span>
+                    <span>Users</span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a href="/" class="btn btn-outline">Home</a>
+                <a href="/mechanics" class="btn btn-primary">Find Mechanics</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="register-container">
+            <div class="register-card">
+                <div class="register-header">
+                    <h2>Join SARA Today</h2>
+                    <p>Register as a user or mechanic to join our growing community</p>
+                </div>
+
+                <form id="register-form" class="register-form">
+                    <div class="form-section">
+                        <h3>Basic Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" required placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" required placeholder="Enter your email">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" required placeholder="Enter your phone number">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Account Type</h3>
+                        <div class="role-selection">
+                            <div class="role-option">
+                                <input type="radio" id="role-user" name="role" value="user" checked>
+                                <label for="role-user">
+                                    <div class="role-icon">👤</div>
+                                    <div class="role-content">
+                                        <h4>I Need Assistance</h4>
+                                        <p>Register as a user to find mechanics</p>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="role-option">
+                                <input type="radio" id="role-mechanic" name="role" value="mechanic">
+                                <label for="role-mechanic">
+                                    <div class="role-icon">🛠️</div>
+                                    <div class="role-content">
+                                        <h4>I Provide Services</h4>
+                                        <p>Register as a mechanic to offer services</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="mechanic-fields" class="form-section" style="display: none;">
+                        <h3>Mechanic Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="businessName">Business Name *</label>
+                                <input type="text" id="businessName" placeholder="Your business or shop name">
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" placeholder="Your city">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="address">Address</label>
+                                <input type="text" id="address" placeholder="Your business address">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Services Offered *</label>
+                                <div class="services-grid">
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" value="flat_tire">
+                                       
+                                        🚗 Flat Tire Repair
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" value="battery">
+                                      
+                                        🔋 Battery Jumpstart
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" value="fuel">
+                                        
+                                        ⛽ Fuel Delivery
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" value="towing">
+                                       
+                                        🚛 Towing Service
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" value="lockout">
+                                       
+                                        🔒 Lockout Service
+                                    </label>
+                                    <label class="service-checkbox">
+                                        <input type="checkbox" value="engine">
+                                        
+                                        ⚙️ Engine Repair
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group full-width">
+                                <button type="button" id="get-location" class="btn btn-outline">
+                                    <span class="btn-text">Add My Location</span>
+                                    <span class="btn-icon">📍</span>
+                                </button>
+                                <small>This helps users find you easily</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full btn-large">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-icon">🚀</span>
+                    </button>
+                </form>
+
+                <div class="register-footer">
+                    <p>By registering, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; Neura Global. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

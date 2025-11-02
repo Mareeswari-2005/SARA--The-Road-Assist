@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Mechanics - SARA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="nav-brand">
+                <div class="logo-container">
+                     <img src="images/logo.jpeg">
+                
+                    <div class="logo-text">
+                        <div class="logo">SARA</div>
+                        <span class="brand-tagline">Smart Road Assistance</span>
+                    </div>
+                </div>
+            </a>
+            <div class="nav-stats">
+                <div class="stat">
+                    <span class="stat-number" id="mechanics-count">0</span>
+                    <span>Mechanics</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="users-count">0</span>
+                    <span>Users</span>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a href="/" class="btn btn-outline">Home</a>
+                <a href="/register" class="btn btn-primary">Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="search-section">
+            <div class="search-header">
+                <h1>Find Trusted Mechanics</h1>
+                <p class="search-subtitle">Connect with verified mechanics instantly - No login required</p>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="search-input" placeholder="Search by name, city, or service...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button id="search-btn" class="btn btn-primary btn-search">
+                        <span class="btn-text">Search</span>
+                        <span class="btn-icon">🚀</span>
+                    </button>
+                </div>
+
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label for="service-filter" class="filter-label">Service Type</label>
+                        <select id="service-filter" class="filter-select">
+                            <option value="">All Services</option>
+                            <option value="flat_tire">🚗 Flat Tire Repair</option>
+                            <option value="battery">🔋 Battery Jumpstart</option>
+                            <option value="fuel">⛽ Fuel Delivery</option>
+                            <option value="towing">🚛 Towing Service</option>
+                            <option value="lockout">🔒 Lockout Service</option>
+                            <option value="engine">⚙️ Engine Repair</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="city-filter" class="filter-label">City</label>
+                        <input type="text" id="city-filter" placeholder="Enter city..." class="filter-input">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Location</label>
+                        <button id="location-btn" class="btn btn-outline btn-location">
+                            <span class="btn-text">Near Me</span>
+                            <span class="btn-icon">📍</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quick-filters">
+                    <span class="quick-filters-label">Quick Filters:</span>
+                    <div class="quick-filter-buttons">
+                        <button class="quick-filter-btn" data-service="flat_tire">🚗 Flat Tire</button>
+                        <button class="quick-filter-btn" data-service="battery">🔋 Battery</button>
+                        <button class="quick-filter-btn" data-service="towing">🚛 Towing</button>
+                        <button class="quick-filter-btn" data-service="fuel">⛽ Fuel</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-header">
+                <h2 id="results-count">Available Mechanics</h2>
+                <div class="sort-options">
+                    <select id="sort-filter" class="sort-select">
+                        <option value="newest">Newest First</option>
+                        <option value="name">Name A-Z</option>
+                        <option value="city">City</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="mechanics-list" class="mechanics-list">
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <p>Loading trusted mechanics...</p>
+                </div>
+            </div>
+
+            <div class="no-mechanics-section" style="display: none;">
+                <div class="no-mechanics-content">
+                    <div class="no-mechanics-icon">🔧</div>
+                    <h3>No Mechanics Found</h3>
+                    <p>We couldn't find any mechanics matching your search criteria.</p>
+                    <div class="no-mechanics-actions">
+                        <button id="clear-filters-btn" class="btn btn-primary">Clear All Filters</button>
+                        <a href="/register" class="btn btn-outline">Become a Mechanic</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="emergency-section">
+            <div class="emergency-banner">
+                <div class="emergency-content">
+                    <h3>🚨 Need Immediate Assistance?</h3>
+                    <p>If you're stuck on the road and need urgent help, contact our emergency hotline</p>
+                    <div class="emergency-contacts">
+                        <a href="tel:1800-HELP-NOW" class="btn btn-emergency">
+                            <span class="btn-icon">📞</span>
+                            Call Emergency Hotline
+                        </a>
+                        <a href="sms:1800-HELP-NOW" class="btn btn-outline-emergency">
+                            <span class="btn-icon">💬</span>
+                            Send Emergency SMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Search Mechanics</h3>
+                        <p>Use our search tools to find mechanics by service, location, or name</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Contact Directly</h3>
+                        <p>Call, WhatsApp, or get directions to your chosen mechanic instantly</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Get Assistance</h3>
+                        <p>Receive professional help and get back on the road quickly</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SARA</h3>
+                    <p>Smart Road Assistance - Connecting users with trusted mechanics instantly. No login required.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/mechanics">Find Mechanics</a></li>
+                        <li><a href="/register">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li>🚗 Flat Tire Repair</li>
+                        <li>🔋 Battery Jumpstart</li>
+                        <li>⛽ Fuel Delivery</li>
+                        <li>🚛 Towing Service</li>
+                        <li>🔒 Lockout Assistance</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Emergency</h4>
+                    <ul>
+                        <li>📞 24/7 Hotline</li>
+                        <li>🚨 Roadside Assistance</li>
+                        
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Neura Global. All rights reserved. | No Login Required - Instant Access</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
